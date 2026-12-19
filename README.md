@@ -17,7 +17,7 @@ You move a magnifying glass across Santa's desk using the Arrow Keys. Landing on
 
 ## Live Demo
 You can try it online here:
-https://maslohaslo1234-spec.github.io/Flappy-Santa-Desk/
+[https://maslohaslo1234-spec.github.io/Flappy-Santa-Desk/](https://maslohaslo1234-spec.github.io/Flappy-Santa-Desk/)
 
 ## Built With
 - HTML, CSS, and JavaScript
