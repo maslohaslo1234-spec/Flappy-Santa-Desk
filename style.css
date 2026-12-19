@@ -4,35 +4,104 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #163020;
+    background: #10253a;
     overflow: hidden;
-    font-family: sans-serif;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Górny pasek z licznikiem i lampką */
+.hud {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(16, 30, 46, 0.9);
+    color: #fff8e7;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid #c9a227;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 14px;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+}
+
+.hud-title {
+    font-weight: bold;
+    color: #ffd166;
+}
+
+#lamp-btn {
+    background: #ffd166;
+    color: #1c1c1c;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#lamp-btn.off {
+    background: #475569;
+    color: #f8fafc;
 }
 
 .stage {
     position: relative;
     width: 708px;
     height: 408px;
+    z-index: 1;
 }
 
 .desk {
     position: relative;
     width: 700px;
     height: 400px;
-    border: 4px solid #2b1810;
-    background: #7c4d2b;
+    border: 4px solid #3a1f0d;
+    background: radial-gradient(circle at center, #8a5632 0%, #683d1f 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
     z-index: 1;
 }
 
+/* Tryb nocny (latarka pod lupą) */
+.desk.dark-mode .magnifying-glass {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.88);
+    transition: box-shadow 0.4s;
+}
+
+.stage[class*="open-"] .desk.dark-mode .magnifying-glass {
+    box-shadow: none;
+}
+
+/* Drewniane szuflady */
 .drawer {
     position: absolute;
     box-sizing: border-box;
     width: 300px;
     height: 150px;
-    border: 3px solid green;
-    background: #eeeeee;
+    border: 5px solid #4a2810;
+    border-radius: 6px;
+    background: #5e361b;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
     z-index: 0;
-    padding: 15px;
+    padding: 12px;
+    color: #2b1810;
+    overflow: hidden;
 }
 
 /* Lupa */
@@ -40,18 +109,18 @@ body {
     position: absolute;
     top: -10px;
     left: -10px;
-    /* reszta zostaje bez zmian */
     width: 100px;
     height: 100px;
-    background-color: rgba(173, 216, 230, 0.35);
+    background-color: rgba(173, 216, 230, 0.28);
     border-radius: 50%;
     border: 10px solid #c9a227;
     box-sizing: border-box;
-    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.4s;
     z-index: 10;
 }
 
-/* Rączka lupy */
+/* Cukierkowa rączka lupy */
 .magnifying-glass::after {
     content: "";
     position: absolute;
@@ -59,13 +128,14 @@ body {
     left: 69px;
     width: 12px;
     height: 55px;
-    background: #3b200d;
+    background: repeating-linear-gradient(45deg, #c0392b 0 6px, #ffffff 6px 12px);
     border-radius: 6px;
     transform: rotate(-45deg);
     transform-origin: top center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
-/* Obiekty na biurku */
+/* Obiekty na biurku (pixel art) */
 .object {
     position: absolute;
     width: 80px;
@@ -73,55 +143,45 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 28px;
     user-select: none;
 }
 
-/* Pozycje obiektów (wszystkie wielokrotnością 10px) */
-#photo {
-    top: 40px;
-    left: 40px;
-}
-
-#letter {
-    top: 280px;
-    left: 40px;
-}
-
-#map {
-    top: 160px;
-    left: 310px;
-}
-
-#gift {
-    top: 40px;
-    left: 560px;
-}
-
-#bell {
-    top: 280px;
-    left: 560px;
-}
-.object {
+.object img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
     transition: transform 0.3s;
+    pointer-events: none;
+    border-radius: 3px;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
 }
 
-.object.big {
+.object.big img {
     transform: scale(2.2);
 }
-/* Płynne animacje sceny i szuflad */
+
+#photo { top: 40px; left: 40px; }
+#letter { top: 280px; left: 40px; }
+#map { top: 160px; left: 310px; }
+#gift { top: 40px; left: 560px; }
+#bell { top: 280px; left: 560px; }
+
+/* Animacje otwierania szuflad */
 .stage,
 .drawer {
     transition: transform 0.6s;
 }
 
-/* 1. Górna szuflada (zdjęcie) */
+/* 1. Górna szuflada (Polaroid) */
 #photo-drawer {
     top: 8px;
     left: 50%;
     width: 460px;
     height: 180px;
     margin-left: -230px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .stage.open-photo {
@@ -134,13 +194,64 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-/* 2. Dolna szuflada (dzwoneczek) */
+.polaroid {
+    background: #ffffff;
+    padding: 8px 8px 14px 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    transform: rotate(-4deg);
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.polaroid-pics {
+    display: flex;
+    gap: 6px;
+    background: #0e0240;
+    padding: 6px;
+}
+
+.polaroid-pics img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.polaroid-caption {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+    color: #333;
+    font-weight: bold;
+}
+
+.drawer-text {
+    background: #fff8e7;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.drawer-text h3 {
+    margin: 0 0 6px 0;
+    color: #b02a2a;
+    font-size: 15px;
+}
+
+.drawer-text p {
+    margin: 0;
+}
+
+/* 2. Dolna szuflada (Dzwoneczek) */
 #bell-drawer {
     bottom: 8px;
     left: 50%;
     width: 460px;
     height: 180px;
     margin-left: -230px;
+    display: flex;
+    align-items: center;
 }
 
 .stage.open-bell {
@@ -153,7 +264,49 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-/* 3. Lewa szuflada (list) */
+.bell-card {
+    background: #fff8e7;
+    padding: 12px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    font-size: 13px;
+}
+
+.bell-card h3 {
+    margin: 0 0 4px 0;
+    color: #b02a2a;
+    font-size: 15px;
+}
+
+.bell-card p {
+    margin: 0 0 8px 0;
+}
+
+.bell-big {
+    width: 56px;
+    height: 56px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+#ring-bell {
+    background: #b02a2a;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#ring-bell:hover {
+    background: #8f1d1d;
+}
+
+/* 3. Lewa szuflada (List) */
 #letter-drawer {
     top: 50%;
     left: 8px;
@@ -172,7 +325,7 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-/* 4. Prawa szuflada (prezent) */
+/* 4. Prawa szuflada (Prezent / Porównanie) */
 #gift-drawer {
     top: 50%;
     right: 8px;
@@ -191,7 +344,64 @@ body {
     transition: transform 0.6s 0.4s;
 }
 
-/* 5. Środkowa szuflada (mapa wyskakuje na wierzchu) */
+.santa-compare {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 10px 0;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.santa-compare img {
+    width: 44px;
+    height: 44px;
+    image-rendering: pixelated;
+    background: #eef2f7;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.note-card {
+    background: #fff8e7;
+    padding: 12px;
+    border-radius: 4px;
+    height: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.note-card h3 {
+    margin: 0 0 8px 0;
+    color: #b02a2a;
+    font-size: 15px;
+}
+
+.memory-list {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.memory-list li {
+    margin-bottom: 5px;
+}
+
+.game-link {
+    display: inline-block;
+    margin-top: 6px;
+    background: #1d6b3b;
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* 5. Środkowa szuflada (Mapa wyskakująca) */
 #map-drawer {
     top: 50%;
     left: 50%;
@@ -205,4 +415,71 @@ body {
 .stage.open-map #map-drawer {
     transform: scale(1);
     transition: transform 0.6s 0.4s;
+}
+
+.map-card {
+    background: #f4ebd0;
+    border: 2px dashed #8a5632;
+    padding: 16px;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+
+.map-card h3 {
+    margin: 0 0 12px 0;
+    color: #b02a2a;
+    font-size: 18px;
+}
+
+.map-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.map-preview {
+    width: 165px;
+    height: 165px;
+    image-rendering: pixelated;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.route-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 2;
+}/* Ikonki obok tytułów w szufladach */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.drawer .card-header h3 {
+    margin: 0;
+}
+
+.drawer-icon {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+#gift-drawer .drawer-icon {
+    transform: translateX(-7px);
+}
+
+#photo-drawer .drawer-icon {
+    transform: translateX(-60px);
+}
+
+#letter-drawer .drawer-icon {
+    transform: translateX(-15px);
 }

@@ -7,21 +7,102 @@
     <title>Flappy Santa Desk</title>
 </head>
 <body>
-    <div class="stage">
-        <!-- 5 ukrytych szuflad (muszą być tutaj, poza .desk!) -->
-        <div class="drawer" id="photo-drawer"><p>Wspomnienie z Flappy Elfem</p></div>
-        <div class="drawer" id="letter-drawer"><p>List świąteczny od Santy</p></div>
-        <div class="drawer" id="map-drawer"><p>Mapa Bieguna Północnego</p></div>
-        <div class="drawer" id="gift-drawer"><p>Świąteczna lista rzeczy</p></div>
-        <div class="drawer" id="bell-drawer"><p>Dzwoneczki i piosenka</p></div>
+    <canvas id="snow-canvas"></canvas>
 
-        <!-- Biurko, obiekty na nim i lupa -->
+    <div class="hud">
+        <span class="hud-title">Flappy Santa Desk</span>
+        <span class="hud-info">Arrows to move • <strong id="counter">0 / 5 found</strong></span>
+        <button id="lamp-btn" type="button">Lamp: ON</button>
+    </div>
+
+    <div class="stage">
+        <!-- 1. Górna szuflada: Polaroid + aparat obok napisu -->
+        <div class="drawer" id="photo-drawer">
+            <div class="polaroid">
+                <div class="polaroid-pics">
+                    <img src="images/santa new.png" alt="Santa">
+                    <img src="images/elf.png" alt="Elf">
+                </div>
+                <span class="polaroid-caption">Santa &amp; Elf</span>
+            </div>
+            <div class="drawer-text">
+                <div class="card-header">
+                    <h3>Santa &amp; Elf</h3>
+                    <img src="images/camera.png" alt="Camera" class="drawer-icon">
+                </div>
+                <p>A workshop portrait of Santa and Elf, drawn in pixel art.</p>
+            </div>
+        </div>
+
+        <!-- 2. Lewa szuflada: List + koperta obok napisu -->
+        <div class="drawer" id="letter-drawer">
+            <div class="note-card">
+                <div class="card-header">
+                    <h3>Note to Elf</h3>
+                    <img src="images/letter.png" alt="Letter" class="drawer-icon">
+                </div>
+                <p>Thanks for welcoming everyone in the workshop while I am out flying past all the icicles!</p>
+                <p>See you after the flight.</p>
+                <p><strong>- Santa</strong></p>
+                <a class="game-link" href="https://maslohaslo.itch.io/flappy-santa" target="_blank">Play Flappy Santa</a>
+            </div>
+        </div>
+
+        <!-- 3. Środkowa szuflada: Większa mapa -->
+        <div class="drawer" id="map-drawer">
+            <div class="map-card">
+                <h3>North Pole Route</h3>
+                <div class="map-row">
+                    <img src="images/map.png" alt="Map" class="map-preview">
+                    <ul class="route-list">
+                        <li><strong>Day 2:</strong> Flappy Santa</li>
+                        <li><strong>Day 3:</strong> NFC Game Card</li>
+                        <li><strong>Day 4:</strong> Elf Bot</li>
+                        <li><strong>Day 5:</strong> This Desk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Prawa szuflada: Prezent + ikonka prezentu obok napisu -->
+        <div class="drawer" id="gift-drawer">
+            <div class="note-card">
+                <div class="card-header">
+                    <h3>Santa's Glow-Up</h3>
+                    <img src="images/gift.png" alt="Gift" class="drawer-icon">
+                </div>
+                <div class="santa-compare">
+                    <img src="images/santa game.png" alt="Day 2 Santa">
+                    <span>vs</span>
+                    <img src="images/santa new.png" alt="New Santa">
+                </div>
+                <ul class="memory-list">
+                    <li>Day 2: round Santa dodging icicles</li>
+                    <li>Day 5: new pixel art Santa</li>
+                    <li>Both drawn by hand in Piskel</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. Dolna szuflada: Dzwonek -->
+        <div class="drawer" id="bell-drawer">
+            <div class="bell-card">
+                <img src="images/bell.png" alt="Bell" class="bell-big">
+                <div>
+                    <h3>Sleigh Bells</h3>
+                    <p>A short jingle from Santa's sleigh. Plays when you check the bell.</p>
+                    <button id="ring-bell" type="button">Ring Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biurko, obiekty i lupa -->
         <div class="desk">
-            <div class="object" id="photo">📸</div>
-            <div class="object" id="letter">✉️</div>
-            <div class="object" id="map">🗺️</div>
-            <div class="object" id="gift">🎁</div>
-            <div class="object" id="bell">🔔</div>
+            <div class="object" id="photo"><img src="images/camera.png" alt="Camera"></div>
+            <div class="object" id="letter"><img src="images/letter.png" alt="Letter"></div>
+            <div class="object" id="map"><img src="images/map.png" alt="Map"></div>
+            <div class="object" id="gift"><img src="images/gift.png" alt="Gift"></div>
+            <div class="object" id="bell"><img src="images/bell.png" alt="Bell"></div>
             <div class="magnifying-glass"></div>
         </div>
     </div>
