@@ -38,8 +38,9 @@ body {
 /* Lupa */
 .magnifying-glass {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: -10px;
+    left: -10px;
+    /* reszta zostaje bez zmian */
     width: 100px;
     height: 100px;
     background-color: rgba(173, 216, 230, 0.35);
@@ -100,4 +101,108 @@ body {
 #bell {
     top: 280px;
     left: 560px;
+}
+.object {
+    transition: transform 0.3s;
+}
+
+.object.big {
+    transform: scale(2.2);
+}
+/* Płynne animacje sceny i szuflad */
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+/* 1. Górna szuflada (zdjęcie) */
+#photo-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-photo {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-photo #photo-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* 2. Dolna szuflada (dzwoneczek) */
+#bell-drawer {
+    bottom: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-bell {
+    transform: translateY(-100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-bell #bell-drawer {
+    transform: translateY(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* 3. Lewa szuflada (list) */
+#letter-drawer {
+    top: 50%;
+    left: 8px;
+    width: 240px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+.stage.open-letter {
+    transform: translateX(120px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-letter #letter-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* 4. Prawa szuflada (prezent) */
+#gift-drawer {
+    top: 50%;
+    right: 8px;
+    width: 240px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+.stage.open-gift {
+    transform: translateX(-120px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-gift #gift-drawer {
+    transform: translateX(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+/* 5. Środkowa szuflada (mapa wyskakuje na wierzchu) */
+#map-drawer {
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 300px;
+    margin: -150px 0 0 -210px;
+    z-index: 20;
+    transform: scale(0);
+}
+
+.stage.open-map #map-drawer {
+    transform: scale(1);
+    transition: transform 0.6s 0.4s;
 }
