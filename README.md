@@ -23,4 +23,4 @@ You can try it online here:
 - HTML, CSS, and JavaScript
 - Piskel
 
-Note: I followed the Hack Club Advent Day 5 intermediate guide and used AI to help write and debug the code.
+Note: I followed the Hack Club Advent Day 5 expert guide and used AI to help write and debug the code.
