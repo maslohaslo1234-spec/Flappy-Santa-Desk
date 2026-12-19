@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Flappy Santa Desk</title>
+</head>
+<body>
+    <div class="stage">
+        <!-- 5 ukrytych szuflad (muszą być tutaj, poza .desk!) -->
+        <div class="drawer" id="photo-drawer"><p>Wspomnienie z Flappy Elfem</p></div>
+        <div class="drawer" id="letter-drawer"><p>List świąteczny od Santy</p></div>
+        <div class="drawer" id="map-drawer"><p>Mapa Bieguna Północnego</p></div>
+        <div class="drawer" id="gift-drawer"><p>Świąteczna lista rzeczy</p></div>
+        <div class="drawer" id="bell-drawer"><p>Dzwoneczki i piosenka</p></div>
+
+        <!-- Biurko, obiekty na nim i lupa -->
+        <div class="desk">
+            <div class="object" id="photo">📸</div>
+            <div class="object" id="letter">✉️</div>
+            <div class="object" id="map">🗺️</div>
+            <div class="object" id="gift">🎁</div>
+            <div class="object" id="bell">🔔</div>
+            <div class="magnifying-glass"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
